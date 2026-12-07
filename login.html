@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Contact Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/forms.css">
+</head>
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+            <h1>Contact Manager</h1>
+            <p class="auth-subtitle">Entre ou crie sua conta para gerenciar seus contatos.</p>
+
+            <form id="authForm" novalidate>
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password"
+                       autocomplete="current-password" minlength="6" required>
+
+                <div class="auth-actions">
+                    <button id="loginBtn" type="submit">Entrar</button>
+                    <button id="signupBtn" type="button" class="secondary">Criar conta</button>
+                </div>
+            </form>
+
+            <p id="authMessage" class="auth-message" role="alert"></p>
+        </section>
+    </main>
+
+    <script type="module" src="/src/js/login.js"></script>
+</body>
+</html>

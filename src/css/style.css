@@ -1,0 +1,97 @@
+:root {
+    --bg: #1b1d22;
+    --surface: #24272e;
+    --border: #343843;
+    --text: #e8eaf0;
+    --muted: #9aa0ae;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+main { padding: 24px; }
+body:has(.sidebar) main { margin-left: 220px; }
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 220px;
+    padding: 20px 16px;
+    background: #14161a;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar strong { margin-bottom: 16px; font-size: 18px; }
+
+.sidebar a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active { background: var(--surface); color: var(--text); }
+
+.sidebar button { margin-top: auto; }
+
+a { color: var(--primary); }
+
+button {
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+button:hover { background: var(--primary-hover); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 4px 0 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+#searchInput { max-width: 420px; margin: 12px 0; }
+
+.form-container { max-width: 560px; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; }
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .sidebar strong { width: 100%; margin-bottom: 4px; }
+    .sidebar button { margin-top: 0; margin-left: auto; }
+    body:has(.sidebar) main { margin-left: 0; }
+    table { display: block; overflow-x: auto; }
+}

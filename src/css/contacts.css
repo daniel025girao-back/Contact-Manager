@@ -1,0 +1,25 @@
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.toolbar #searchInput {
+    flex: 1 1 260px;
+    max-width: 420px;
+    margin: 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+td button + button,
+td a + button { margin-left: 4px; }
+
+#listMessage { min-height: 1.4em; color: var(--muted); }

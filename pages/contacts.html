@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatos | Contact Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/contacts.css">
+</head>
+<body>
+    <nav id="sidebar"></nav>
+
+    <main>
+        <h1>Contatos</h1>
+
+        <div class="toolbar">
+            <a href="/pages/contact-form.html">Novo contato</a>
+
+            <input id="searchInput" type="search"
+                   placeholder="Buscar por nome (Ctrl + K)">
+
+            <button id="exportBtn" type="button">Exportar CSV</button>
+
+            <button id="importBtn" type="button" class="secondary">Importar CSV</button>
+            <input id="importInput" type="file" accept=".csv" hidden>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Profissão</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="contactsBody"></tbody>
+        </table>
+
+        <div class="pagination">
+            <button id="prevBtn" type="button">Anterior</button>
+            <span id="pageInfo"></span>
+            <button id="nextBtn" type="button">Próxima</button>
+        </div>
+
+        <p id="listMessage" role="status"></p>
+    </main>
+
+    <script type="module" src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/contacts.js"></script>
+</body>
+</html>

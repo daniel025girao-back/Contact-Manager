@@ -31,3 +31,24 @@ button.secondary:hover { background: var(--bg); }
 
 .auth-message { min-height: 1.4em; margin: 16px 0 0; color: #f87171; }
 .auth-message.success { color: #4ade80; }
+
+.password-hint {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.password-rules {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.password-rules li::before { content: '○  '; }
+
+.password-rules li.ok { color: #4ade80; }
+.password-rules li.ok::before { content: '✓  '; }

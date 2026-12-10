@@ -20,7 +20,10 @@
 
                 <label for="password">Senha</label>
                 <input id="password" name="password" type="password"
-                       autocomplete="current-password" minlength="6" required>
+                autocomplete="current-password" required>
+
+                <p class="password-hint">Para criar uma conta, a senha deve ter:</p>
+                <ul id="passwordRules" class="password-rules" aria-live="polite"></ul>
 
                 <div class="auth-actions">
                     <button id="loginBtn" type="submit">Entrar</button>

@@ -63,6 +63,7 @@ function render(contacts) {
 
         const del = document.createElement('button');
         del.type = 'button';
+        del.className = 'danger';
         del.textContent = 'Excluir';
         del.addEventListener('click', async () => {
             if (!confirm(`Excluir ${c.name}?`)) return;

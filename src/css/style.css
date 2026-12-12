@@ -4,7 +4,7 @@
     --border: #343843;
     --text: #aaabad;
     --muted: #9aa0ae;
-    --primary: #ececec;
+    --primary: #4b0cdd;
     --primary-hover: #eeeff1;
     --radius: 10px;
 }
@@ -106,3 +106,65 @@ a:not(.sidebar a) {
 .sidebar a { color: var(--muted); }
 .sidebar a:hover,
 .sidebar a.active { color: #ffffff; }
+
+/* ===== Botões ===== */
+button,
+.btn {
+    background: #3b82f6;
+    color: #ffffff;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+button:disabled {
+    background: #2b3140;
+    border-color: #343843;
+    color: #7c8394;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Botões secundários: Criar conta, Importar CSV */
+button.secondary {
+    background: transparent;
+    color: #e8eaf0;
+    border: 1px solid #3b4252;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #2b3140;
+    border-color: #4b5365;
+}
+
+/* Botão Sair da sidebar */
+.sidebar button {
+    background: transparent;
+    color: #e8eaf0;
+    border: 1px solid #3b4252;
+}
+
+.sidebar button:hover:not(:disabled) {
+    background: #2b3140;
+    border-color: #4b5365;
+}
+
+/* Botão de perigo: Excluir */
+button.danger {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+button.danger:hover:not(:disabled) {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}

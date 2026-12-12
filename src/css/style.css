@@ -168,3 +168,15 @@ button.danger:hover:not(:disabled) {
     background: #b91c1c;
     border-color: #b91c1c;
 }
+
+/* Botão verde: Exportar Excel */
+button.success {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+button.success:hover:not(:disabled) {
+    background: #15803d;
+    border-color: #15803d;
+}

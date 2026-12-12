@@ -3,6 +3,7 @@ import { deleteContact, setFavorite } from './api.js';
 import { searchContacts } from './search.js';
 import { exportContactsCsv, importContactsCsv } from './csv.js';
 import { debounce } from './utils.js';
+import { exportContactsExcel } from './excel.js';
 
 await requireAuth();
 
@@ -17,6 +18,21 @@ const prevBtn = document.querySelector('#prevBtn');
 const nextBtn = document.querySelector('#nextBtn');
 const message = document.querySelector('#listMessage');
 const exportBtn = document.querySelector('#exportBtn');
+// Exportar Excel
+excelBtn.addEventListener('click', async () => {
+    excelBtn.disabled = true;
+    message.textContent = 'Gerando planilha…';
+
+    try {
+        await exportContactsExcel();
+        message.textContent = 'Planilha Excel gerada.';
+    } catch (error) {
+        message.textContent = 'Erro ao gerar o Excel: ' + error.message;
+    } finally {
+        excelBtn.disabled = false;
+    }
+});
+const excelBtn = document.querySelector('#excelBtn');
 const importBtn = document.querySelector('#importBtn');
 const importInput = document.querySelector('#importInput');
 

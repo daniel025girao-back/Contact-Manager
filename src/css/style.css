@@ -2,10 +2,10 @@
     --bg: #1b1d22;
     --surface: #24272e;
     --border: #343843;
-    --text: #1f4bce;
+    --text: #aaabad;
     --muted: #9aa0ae;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
+    --primary: #ececec;
+    --primary-hover: #eeeff1;
     --radius: 10px;
 }
 
@@ -95,3 +95,14 @@ th { color: var(--muted); font-weight: 500; }
     body:has(.sidebar) main { margin-left: 0; }
     table { display: block; overflow-x: auto; }
 }
+
+h1, h2, h3,
+label,
+td, th,
+a:not(.sidebar a) {
+    color: #ffffff;
+}
+
+.sidebar a { color: var(--muted); }
+.sidebar a:hover,
+.sidebar a.active { color: #ffffff; }

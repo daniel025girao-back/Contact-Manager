@@ -52,3 +52,15 @@ button.secondary:hover { background: var(--bg); }
 
 .password-rules li.ok { color: #4ade80; }
 .password-rules li.ok::before { content: '✓  '; }
+
+/* Textos em branco */
+.auth-card h1,
+.auth-card label,
+.auth-card input,
+.auth-card textarea,
+button.secondary {
+    color: #ffffff;
+}
+
+/* O subtítulo continua em cinza para manter a hierarquia; troque por #ffffff se quiser branco */
+.auth-card .auth-subtitle { color: var(--muted); }

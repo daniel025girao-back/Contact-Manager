@@ -18,20 +18,6 @@ const prevBtn = document.querySelector('#prevBtn');
 const nextBtn = document.querySelector('#nextBtn');
 const message = document.querySelector('#listMessage');
 const exportBtn = document.querySelector('#exportBtn');
-// Exportar Excel
-excelBtn.addEventListener('click', async () => {
-    excelBtn.disabled = true;
-    message.textContent = 'Gerando planilha…';
-
-    try {
-        await exportContactsExcel();
-        message.textContent = 'Planilha Excel gerada.';
-    } catch (error) {
-        message.textContent = 'Erro ao gerar o Excel: ' + error.message;
-    } finally {
-        excelBtn.disabled = false;
-    }
-});
 const excelBtn = document.querySelector('#excelBtn');
 const importBtn = document.querySelector('#importBtn');
 const importInput = document.querySelector('#importInput');
@@ -156,6 +142,21 @@ exportBtn.addEventListener('click', async () => {
         message.textContent = 'Erro ao exportar: ' + error.message;
     } finally {
         exportBtn.disabled = false;
+    }
+});
+
+// Exportar Excel
+excelBtn.addEventListener('click', async () => {
+    excelBtn.disabled = true;
+    message.textContent = 'Gerando planilha…';
+
+    try {
+        await exportContactsExcel();
+        message.textContent = 'Planilha Excel gerada.';
+    } catch (error) {
+        message.textContent = 'Erro ao gerar o Excel: ' + error.message;
+    } finally {
+        excelBtn.disabled = false;
     }
 });
 

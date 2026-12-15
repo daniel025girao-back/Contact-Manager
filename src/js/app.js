@@ -47,6 +47,10 @@ if (nav) {
     logout.textContent = 'Sair';
     logout.addEventListener('click', () => signOut());
     nav.append(logout);
+    const credit = document.createElement('p');
+    credit.className = 'credit';
+    credit.textContent = 'Desenvolvido por D. Girão Dos Santos';
+    nav.append(credit);
 }
 
 watchAuth();

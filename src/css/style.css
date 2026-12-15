@@ -259,3 +259,25 @@ tbody tr:hover { background: #faf9f8; }
     .brand { width: 100%; padding: 0 0 8px; }
     .sidebar .logout { margin: 0 0 0 auto; }
 }
+
+/* ===== Assinatura ===== */
+.credit {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--ash);
+}
+
+/* Na sidebar escura */
+.sidebar .credit { padding: 14px 8px 0; color: #8d8c8a; }
+
+/* No cartão de login */
+.auth-card .credit {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 768px) {
+    .sidebar .credit { width: 100%; padding-top: 8px; }
+}

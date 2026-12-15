@@ -1,6 +1,7 @@
 import { requireAuth } from './auth.js';
 import { getDashboardStats, getContactsWithBirthDate } from './api.js';
 import { getUpcomingBirthdays } from './birthdays.js';
+import { initials } from './utils.js';
 
 await requireAuth();
 
@@ -38,33 +39,42 @@ async function loadBirthdays() {
         return;
     }
 
-    for (const c of upcoming) {
-        const li = document.createElement('li');
+     for (const c of upcoming) {
+     const li = document.createElement('li');
 
-        const name = document.createElement('strong');
-        name.textContent = c.name;
+     const avatar = document.createElement('span');
+     avatar.className = 'avatar';
+     avatar.textContent = initials(c.name);
 
-        const info = document.createElement('span');
-        info.textContent = `fará ${c.turningAge} anos em ` +
-            c.date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+     const who = document.createElement('div');
+     who.className = 'who';
 
-        const when = document.createElement('span');
-        when.className = 'when';
-        when.textContent = whenLabel(c.daysLeft);
+     const name = document.createElement('strong');
+     name.textContent = c.name;
 
-        const copy = document.createElement('button');
-        copy.type = 'button';
-        copy.textContent = 'Copiar telefone';
-        copy.addEventListener('click', async () => {
-            await navigator.clipboard.writeText(c.phone);
-            copy.textContent = 'Copiado!';
-            setTimeout(() => { copy.textContent = 'Copiar telefone'; }, 1500);
-        });
+     const info = document.createElement('span');
+     info.textContent = `fará ${c.turningAge} anos em ` +
+        c.date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
-        li.append(name, info, when, copy);
+     who.append(name, info);
+
+     const when = document.createElement('span');
+     when.className = c.daysLeft === 0 ? 'when today' : 'when';
+     when.textContent = whenLabel(c.daysLeft);
+
+     const copy = document.createElement('button');
+     copy.type = 'button';
+     copy.className = 'sm';
+     copy.textContent = 'Copiar telefone';
+     copy.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(c.phone);
+        copy.textContent = 'Copiado!';
+        setTimeout(() => { copy.textContent = 'Copiar telefone'; }, 1500);
+    });
+        li.append(avatar, who, when, copy);
         list.append(li);
-    }
-}
+    }          // fecha o for
+}              // fecha a função loadBirthdays
 
 try {
     await Promise.all([loadStats(), loadBirthdays()]);

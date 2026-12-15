@@ -12,19 +12,22 @@
     <nav id="sidebar"></nav>
 
     <main>
+    <header class="page-header">
         <h1>Dashboard</h1>
+        <p>Resumo dos seus contatos e dos próximos aniversários.</p>
+    </header>
 
-        <section class="stats">
-            <article class="card"><span id="statTotal" class="stat-value">…</span><span>Total de contatos</span></article>
-            <article class="card"><span id="statBirthdays" class="stat-value">…</span><span>Aniversariantes do mês</span></article>
-            <article class="card"><span id="statEmail" class="stat-value">…</span><span>Contatos com e-mail</span></article>
-            <article class="card"><span id="statProfessions" class="stat-value">…</span><span>Profissões cadastradas</span></article>
-        </section>
+    <section class="stats">
+        <article class="card highlight"><span id="statTotal" class="stat-value">…</span><span>Total de contatos</span></article>
+        <article class="card"><span id="statBirthdays" class="stat-value">…</span><span>Aniversariantes do mês</span></article>
+        <article class="card"><span id="statEmail" class="stat-value">…</span><span>Contatos com e-mail</span></article>
+        <article class="card"><span id="statProfessions" class="stat-value">…</span><span>Profissões cadastradas</span></article>
+    </section>
 
-        <h2>Próximos aniversários</h2>
-        <ul id="birthdayList" class="birthday-list"></ul>
-        <p id="dashboardMessage"></p>
-    </main>
+    <h2 class="section-title">Próximos aniversários</h2>
+    <ul id="birthdayList" class="birthday-list"></ul>
+    <p id="dashboardMessage"></p>
+</main>
 
     <script type="module" src="/src/js/app.js"></script>
     <script type="module" src="/src/js/dashboard.js"></script>

@@ -2,7 +2,7 @@ import { requireAuth } from './auth.js';
 import { deleteContact, setFavorite } from './api.js';
 import { searchContacts } from './search.js';
 import { exportContactsCsv, importContactsCsv } from './csv.js';
-import { debounce } from './utils.js';
+import { debounce, initials } from './utils.js';
 import { exportContactsExcel } from './excel.js';
 
 await requireAuth();
@@ -28,6 +28,25 @@ function cell(text) {
     return td;
 }
 
+
+function nameCell(name) {
+    const td = document.createElement('td');
+
+    const person = document.createElement('div');
+    person.className = 'person';
+
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.textContent = initials(name);
+
+    const label = document.createElement('span');
+    label.textContent = name;
+
+    person.append(avatar, label);
+    td.append(person);
+    return td;
+}
+
 function render(contacts) {
     tbody.replaceChildren();
 
@@ -42,12 +61,15 @@ function render(contacts) {
 
     for (const c of contacts) {
         const tr = document.createElement('tr');
-        tr.append(cell(c.name), cell(c.phone), cell(c.email), cell(c.profession));
+        tr.append(nameCell(c.name), cell(c.phone), cell(c.email), cell(c.profession));
 
         const actions = document.createElement('td');
+        const group = document.createElement('div');
+        group.className = 'actions';
 
         const fav = document.createElement('button');
         fav.type = 'button';
+        fav.className = c.is_favorite ? 'icon-btn is-on' : 'icon-btn';
         fav.textContent = c.is_favorite ? '★' : '☆';
         fav.title = 'Favoritar';
         fav.addEventListener('click', async () => {
@@ -60,12 +82,13 @@ function render(contacts) {
         });
 
         const edit = document.createElement('a');
+        edit.className = 'btn ghost sm';
         edit.href = `/pages/contact-form.html?id=${c.id}`;
         edit.textContent = 'Editar';
 
         const del = document.createElement('button');
         del.type = 'button';
-        del.className = 'danger';
+        del.className = 'danger sm';
         del.textContent = 'Excluir';
         del.addEventListener('click', async () => {
             if (!confirm(`Excluir ${c.name}?`)) return;
@@ -77,7 +100,8 @@ function render(contacts) {
             }
         });
 
-        actions.append(fav, ' ', edit, ' ', del);
+        group.append(fav, edit, del);
+        actions.append(group);
         tr.append(actions);
         tbody.append(tr);
     }

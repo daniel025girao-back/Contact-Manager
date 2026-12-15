@@ -1,25 +1,24 @@
+.page-header { margin-bottom: 8px; }
+.page-header p { margin-top: 8px; color: var(--ash); }
+
 .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin: 12px 0;
+    gap: 10px;
+    margin: 24px 0 20px;
 }
 
-.toolbar #searchInput {
-    flex: 1 1 260px;
-    max-width: 420px;
-    margin: 0;
-}
+.toolbar #searchInput { flex: 1 1 260px; max-width: 380px; margin: 0; }
+.toolbar .push { margin-left: auto; }
 
 .pagination {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--ash);
 }
 
-td button + button,
-td a + button { margin-left: 4px; }
-
-#listMessage { min-height: 1.4em; color: var(--muted); }
+#listMessage { min-height: 1.4em; margin-top: 12px; font-size: 14px; color: var(--ash); }

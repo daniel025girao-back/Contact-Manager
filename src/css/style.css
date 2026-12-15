@@ -1,182 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
+
 :root {
-    --bg: #1b1d22;
-    --surface: #24272e;
-    --border: #343843;
-    --text: #aaabad;
-    --muted: #9aa0ae;
-    --primary: #4b0cdd;
-    --primary-hover: #eeeff1;
-    --radius: 10px;
+    --ink: #0c0a08;
+    --obsidian: #1a1919;
+    --paper: #ffffff;
+    --bone: #f4f2f0;
+    --ash: #6d6c6b;
+    --hairline: #e5e7eb;
+
+    --accent: #e4f222;
+    --accent-hover: #d6e41a;
+
+    --success: #15803d;
+    --success-hover: #166534;
+    --danger: #b42318;
+    --danger-soft: #fdecea;
+    --danger-soft-hover: #fbd5d0;
+
+    --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --radius-btn: 6px;
+    --radius-input: 10px;
+    --radius-card: 16px;
+    --sidebar-w: 240px;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { color-scheme: light; }
 
 body {
     margin: 0;
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--bone);
+    -webkit-font-smoothing: antialiased;
 }
 
-main { padding: 24px; }
-body:has(.sidebar) main { margin-left: 220px; }
+h1, h2, h3 { margin: 0; font-weight: 400; color: var(--ink); }
+h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: 24px; line-height: 1.17; letter-spacing: -0.01em; }
+p { margin: 0; }
 
+main { max-width: 1200px; padding: 40px 40px 64px; }
+body:has(.sidebar) main { margin-left: var(--sidebar-w); }
+
+a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ===== Sidebar (superfície invertida) ===== */
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 220px;
-    padding: 20px 16px;
-    background: #14161a;
-    border-right: 1px solid var(--border);
+    z-index: 10;
+    width: var(--sidebar-w);
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
+    background: var(--obsidian);
 }
 
-.sidebar strong { margin-bottom: 16px; font-size: 18px; }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 24px;
+    font-size: 18px;
+    color: var(--paper);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 14px;
+}
 
 .sidebar a {
-    color: var(--muted);
-    text-decoration: none;
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-btn);
+    color: #c9c8c6;
+    text-decoration: none;
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
+.sidebar a:hover { background: rgba(255, 255, 255, 0.08); color: var(--paper); }
+.sidebar a.active { background: var(--accent); color: var(--ink); }
+.sidebar :focus-visible { outline-color: var(--accent); }
 
-.sidebar a:hover,
-.sidebar a.active { background: var(--surface); color: var(--text); }
+.sidebar .logout {
+    margin-top: auto;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--paper);
+}
+.sidebar .logout:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
 
-.sidebar button { margin-top: auto; }
-
-a { color: var(--primary); }
-
+/* ===== Botões ===== */
+/* Padrão: contornado. Destaque amarelo só para a ação principal */
+.btn,
 button {
-    background: var(--primary);
-    color: #fff;
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-btn);
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.3s ease-out, border-color 0.3s ease-out, color 0.3s ease-out;
+}
+.btn:hover,
+button:hover:not(:disabled) { background: var(--bone); text-decoration: none; }
+
+.btn-primary,
+button[type="submit"],
+button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.btn-primary:hover,
+button[type="submit"]:hover:not(:disabled),
+button.primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
 }
 
-button:hover { background: var(--primary-hover); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.success { background: var(--success); border-color: var(--success); color: #fff; }
+button.success:hover:not(:disabled) { background: var(--success-hover); border-color: var(--success-hover); }
 
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+button.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+button.danger:hover:not(:disabled) { background: var(--danger-soft-hover); }
+
+.btn.sm, button.sm { min-height: 34px; padding: 0 12px; }
+.btn.ghost { background: transparent; border-color: transparent; }
+.btn.ghost:hover { background: var(--bone); }
+
+button.icon-btn {
+    width: 34px;
+    min-height: 34px;
+    padding: 0;
+    font-size: 16px;
+    background: var(--bone);
+    border-color: var(--hairline);
+}
+button.icon-btn.is-on { background: var(--accent); border-color: var(--accent); }
+
+button:disabled {
+    background: var(--bone);
+    border-color: var(--hairline);
+    color: #9b9a98;
+    cursor: not-allowed;
+}
+
+/* ===== Campos ===== */
+label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--ash); }
 
 input, textarea, select {
     width: 100%;
-    padding: 10px 12px;
-    margin: 4px 0 14px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    margin: 0 0 18px;
+    padding: 11px 14px;
     font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid #d9dadf;
+    border-radius: var(--radius-input);
+    transition: border-color 0.3s ease-out;
+}
+input::placeholder, textarea::placeholder { color: #9b9a98; }
+input:hover, textarea:hover { border-color: #b9bac0; }
+input:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+textarea { min-height: 96px; resize: vertical; }
+
+/* ===== Cards e tabelas (borda em vez de sombra) ===== */
+.card, .table-card {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+}
+.table-card { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ash);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--hairline);
+}
+td {
+    padding: 14px 20px;
+    font-size: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--hairline);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #faf9f8; }
+
+.person { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--bone);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
 }
 
-#searchInput { max-width: 420px; margin: 12px 0; }
+.actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-.form-container { max-width: 560px; }
-
-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); }
-th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-th { color: var(--muted); font-weight: 500; }
-
+/* ===== Mobile ===== */
 @media (max-width: 768px) {
+    main { padding: 24px 16px 48px; }
+    body:has(.sidebar) main { margin-left: 0; }
+    h1 { font-size: 32px; }
+
     .sidebar {
         position: static;
         width: 100%;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
+        padding: 12px 16px;
     }
-    .sidebar strong { width: 100%; margin-bottom: 4px; }
-    .sidebar button { margin-top: 0; margin-left: auto; }
-    body:has(.sidebar) main { margin-left: 0; }
-    table { display: block; overflow-x: auto; }
-}
-
-h1, h2, h3,
-label,
-td, th,
-a:not(.sidebar a) {
-    color: #ffffff;
-}
-
-.sidebar a { color: var(--muted); }
-.sidebar a:hover,
-.sidebar a.active { color: #ffffff; }
-
-/* ===== Botões ===== */
-button,
-.btn {
-    background: #3b82f6;
-    color: #ffffff;
-    border: 1px solid #3b82f6;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-}
-
-button:hover:not(:disabled) {
-    background: #2563eb;
-    border-color: #2563eb;
-}
-
-button:disabled {
-    background: #2b3140;
-    border-color: #343843;
-    color: #7c8394;
-    cursor: not-allowed;
-    opacity: 1;
-}
-
-/* Botões secundários: Criar conta, Importar CSV */
-button.secondary {
-    background: transparent;
-    color: #e8eaf0;
-    border: 1px solid #3b4252;
-}
-
-button.secondary:hover:not(:disabled) {
-    background: #2b3140;
-    border-color: #4b5365;
-}
-
-/* Botão Sair da sidebar */
-.sidebar button {
-    background: transparent;
-    color: #e8eaf0;
-    border: 1px solid #3b4252;
-}
-
-.sidebar button:hover:not(:disabled) {
-    background: #2b3140;
-    border-color: #4b5365;
-}
-
-/* Botão de perigo: Excluir */
-button.danger {
-    background: #dc2626;
-    border-color: #dc2626;
-}
-
-button.danger:hover:not(:disabled) {
-    background: #b91c1c;
-    border-color: #b91c1c;
-}
-
-/* Botão verde: Exportar Excel */
-button.success {
-    background: #16a34a;
-    border-color: #16a34a;
-    color: #ffffff;
-}
-
-button.success:hover:not(:disabled) {
-    background: #15803d;
-    border-color: #15803d;
+    .brand { width: 100%; padding: 0 0 8px; }
+    .sidebar .logout { margin: 0 0 0 auto; }
 }

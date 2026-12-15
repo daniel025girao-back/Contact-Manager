@@ -1,33 +1,63 @@
+.page-header { margin-bottom: 32px; }
+.page-header p { margin-top: 8px; color: var(--ash); }
+
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 48px;
 }
 
+/* O rótulo (2º elemento) aparece em cima e o número embaixo */
 .card {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--muted);
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 150px;
+    padding: 24px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ash);
 }
 
-.stat-value { font-size: 32px; font-weight: 600; color: var(--text); }
+.stat-value {
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    color: var(--ink);
+}
 
-.birthday-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+/* Contador em destaque: o único card amarelo */
+.card.highlight { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+.section-title { margin-bottom: 16px; }
+
+.birthday-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+}
 
 .birthday-list li {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
-    background: var(--surface);
-    border-radius: var(--radius);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
 }
+.birthday-list li:last-child { border-bottom: 0; }
 
-.birthday-list .when { margin-left: auto; color: var(--muted); }
+.birthday-list .who { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+.birthday-list .who strong { font-weight: 400; }
+.birthday-list .who span { font-size: 14px; color: var(--ash); }
+
+.when { padding: 4px 10px; font-size: 13px; background: var(--bone); border-radius: 6px; }
+.when.today { background: var(--accent); }
